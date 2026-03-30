@@ -1,0 +1,76 @@
+﻿<!-- ── STICKY HEADER ─────────────────────────────────── -->
+<header class="header" id="main-header" role="banner">
+  <div class="container">
+    <div class="header__inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="header__logo" aria-label="Natural Herbal Clinic — Home">
+        <img
+          src="Assets/images/logo.webp"
+          alt="Natural Herbal Clinic Logo"
+          class="header__logo-image"
+          width="42"
+          height="42"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="header__logo-text">
+          Natural
+          <span class="header__logo-sub">Herbal Clinic</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html"           class="nav__link" data-page="index">Home</a>
+        <a href="shop.html"            class="nav__link" data-page="shop">Shop</a>
+        <a href="shop.html?cat=Tea"    class="nav__link" data-page="tea">Herbal Teas</a>
+        <a href="shop.html?cat=Bundles"class="nav__link" data-page="bundles">Bundles</a>
+        <a href="shop.html?cat=Capsules" class="nav__link" data-page="capsules">Remedies</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header__actions">
+        <!-- Search -->
+        <form class="header__search-form" role="search" id="header-search-form">
+          <label for="header-search-input" class="visually-hidden">Search products</label>
+          <input
+            type="search"
+            id="header-search-input"
+            class="header__search-input"
+            placeholder="Search remedies…"
+            autocomplete="off"
+          />
+          <button type="submit" class="header__search-btn" aria-label="Submit search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+        </form>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header__icon-btn" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="header__cart-count" id="cart-count" aria-label="items in cart">0</span>
+        </a>
+
+        <!-- Mobile menu toggle -->
+        <button class="header__menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="header__mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+      <a href="index.html"             class="nav__link" data-page="index">Home</a>
+      <a href="shop.html"              class="nav__link" data-page="shop">Shop All</a>
+      <a href="shop.html?cat=Tea"      class="nav__link" data-page="tea">Herbal Teas</a>
+      <a href="shop.html?cat=Bundles"  class="nav__link" data-page="bundles">Bundles</a>
+      <a href="shop.html?cat=Capsules" class="nav__link" data-page="capsules">Remedies</a>
+      <a href="cart.html"              class="nav__link" data-page="cart">Cart</a>
+    </nav>
+  </div>
+</header>
+</body>

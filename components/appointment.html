@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Book Appointment</title>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+	<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+	<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#385f46] font-sans text-[#2b665c]">
+	<main class="min-h-screen bg-[#385f46]">
+		<section class="bg-[#385f46] px-4 pb-24 pt-12 text-center sm:px-6 sm:pt-16">
+			<div class="mx-auto max-w-md">
+				<p class="text-xs font-bold uppercase tracking-widest text-[#a88854]">Book Appointment</p>
+				<h1 class="mt-4 text-3xl font-bold text-white sm:text-4xl">Schedule Your Consultation</h1>
+				<p class="mx-auto mt-4 max-w-sm text-sm leading-6 text-white md:text-base">
+					Take the first step towards natural healing. Book your personalized consultation today.
+				</p>
+			</div>
+		</section>
+
+		<section class="-mt-12 px-4 pb-10 sm:px-6">
+			<div class="mx-auto max-w-lg rounded-t-[2rem] bg-white p-6 shadow-lg sm:p-8">
+				<form action="#" method="post" class="space-y-5">
+					<div>
+						<label for="full-name" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Full Name</label>
+						<input
+							id="full-name"
+							name="fullName"
+							type="text"
+							placeholder="Enter your full name"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] placeholder-gray-400 outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						/>
+					</div>
+
+					<div>
+						<label for="email" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Email</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							placeholder="your@email.com"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] placeholder-gray-400 outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						/>
+					</div>
+
+					<div>
+						<label for="phone-number" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Phone Number</label>
+						<input
+							id="phone-number"
+							name="phoneNumber"
+							type="tel"
+							placeholder="+255 XXX XXX XXX"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] placeholder-gray-400 outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						/>
+					</div>
+
+					<div>
+						<label for="service" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Service</label>
+						<select
+							id="service"
+							name="service"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						>
+							<option value="" selected>Select a service</option>
+							<option value="consultation">Consultation</option>
+							<option value="herbal-therapy">Herbal Therapy</option>
+							<option value="wellness-check">Wellness Check</option>
+							<option value="follow-up">Follow-up Visit</option>
+						</select>
+					</div>
+
+					<div>
+						<label for="date" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Date</label>
+						<input
+							id="date"
+							name="date"
+							type="date"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						/>
+					</div>
+
+					<div>
+						<label for="time" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Time</label>
+						<input
+							id="time"
+							name="time"
+							type="time"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						/>
+					</div>
+
+					<div>
+						<label for="additional-information" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#2b665c]">Additional Information</label>
+						<textarea
+							id="additional-information"
+							name="additionalInformation"
+							rows="3"
+							placeholder="Additional Information"
+							class="w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-[#2b665c] placeholder-gray-400 outline-none ring-0 transition focus:border-[#385f46] focus:ring-2 focus:ring-[#385f46]"
+						></textarea>
+					</div>
+
+					<div class="pt-2">
+						<button
+							type="submit"
+							class="w-full rounded-xl bg-[#385f46] py-4 text-base font-bold text-white transition hover:bg-[#2f513c] focus:outline-none focus:ring-2 focus:ring-[#385f46] focus:ring-offset-2"
+						>
+							Book Appointment
+						</button>
+						<p class="mt-3 text-center text-xs text-[#2b665c]">
+							We'll contact you within 24 hours to confirm your appointment.
+						</p>
+					</div>
+				</form>
+			</div>
+		</section>
+	</main>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+			var form = document.querySelector("form");
+			var dateInput = document.getElementById("date");
+			var timeInput = document.getElementById("time");
+
+			if (!form || !dateInput || !timeInput) {
+				return;
+			}
+
+			var today = new Date();
+			today.setHours(0, 0, 0, 0);
+			var minDateValue =
+				today.getFullYear() +
+				"-" +
+				String(today.getMonth() + 1).padStart(2, "0") +
+				"-" +
+				String(today.getDate()).padStart(2, "0");
+			dateInput.min = minDateValue;
+
+			function getValidDateObject(value) {
+				var dateValue = (value || "").trim();
+				if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+					return null;
+				}
+
+				var dateParts = dateValue.split("-");
+
+				var year = Number(dateParts[0]);
+				var month = Number(dateParts[1]);
+				var day = Number(dateParts[2]);
+				var selectedDate = new Date(year, month - 1, day, 12, 0, 0, 0);
+
+				if (
+					!Number.isInteger(year) ||
+					!Number.isInteger(month) ||
+					!Number.isInteger(day) ||
+					selectedDate.getFullYear() !== year ||
+					selectedDate.getMonth() !== month - 1 ||
+					selectedDate.getDate() !== day
+				) {
+					return null;
+				}
+
+				return selectedDate;
+			}
+
+			function isTimeInRange(value) {
+				var timeMatch = (value || "").match(/^(\d{2}):(\d{2})$/);
+				if (!timeMatch) {
+					return false;
+				}
+
+				var hours = Number(timeMatch[1]);
+				var minutes = Number(timeMatch[2]);
+				if (
+					!Number.isInteger(hours) ||
+					!Number.isInteger(minutes) ||
+					hours < 0 ||
+					hours > 23 ||
+					minutes < 0 ||
+					minutes > 59
+				) {
+					return false;
+				}
+
+				var totalMinutes = hours * 60 + minutes;
+				return totalMinutes >= 8 * 60 && totalMinutes <= 20 * 60;
+			}
+
+			function validateDateRealtime() {
+				var dateValue = (dateInput.value || "").trim();
+				if (!dateValue) {
+					return true;
+				}
+
+				var selectedDate = getValidDateObject(dateValue);
+				if (!selectedDate) {
+					dateInput.value = "";
+					alert("Please enter a valid appointment date.");
+					return false;
+				}
+
+				if (selectedDate.getDay() === 5) {
+					dateInput.value = "";
+					alert("Appointments are not available on Fridays. Please select another day.");
+					return false;
+				}
+
+				var normalizedSelectedDate = new Date(
+					selectedDate.getFullYear(),
+					selectedDate.getMonth(),
+					selectedDate.getDate()
+				);
+				normalizedSelectedDate.setHours(0, 0, 0, 0);
+
+				if (normalizedSelectedDate < today) {
+					dateInput.value = "";
+					alert("Please select a valid date. Past dates are not allowed.");
+					return false;
+				}
+
+				return true;
+			}
+
+			function validateTimeRealtime() {
+				var timeValue = (timeInput.value || "").trim();
+				if (!timeValue) {
+					return true;
+				}
+
+				if (!isTimeInRange(timeValue)) {
+					timeInput.value = "";
+					alert("Appointments are available only between 8:00 AM and 8:00 PM.");
+					return false;
+				}
+
+				return true;
+			}
+
+			dateInput.addEventListener("change", validateDateRealtime);
+			dateInput.addEventListener("input", function () {
+				if (dateInput.value && dateInput.value.length === 10) {
+					validateDateRealtime();
+				}
+			});
+			timeInput.addEventListener("change", validateTimeRealtime);
+
+			timeInput.addEventListener("input", function () {
+				if (timeInput.value && timeInput.value.length === 5) {
+					validateTimeRealtime();
+				}
+			});
+
+			form.addEventListener("submit", function (event) {
+				var dateValue = (dateInput.value || "").trim();
+				var timeValue = (timeInput.value || "").trim();
+
+				if (!dateValue) {
+					event.preventDefault();
+					alert("Please select an appointment date.");
+					dateInput.focus();
+					return;
+				}
+
+				if (!timeValue) {
+					event.preventDefault();
+					alert("Please select an appointment time.");
+					timeInput.focus();
+					return;
+				}
+
+				if (!validateDateRealtime()) {
+					event.preventDefault();
+					dateInput.focus();
+					return;
+				}
+
+				if (!validateTimeRealtime()) {
+					event.preventDefault();
+					timeInput.focus();
+				}
+			});
+		});
+        
+    </script>
+</body>
+</html>

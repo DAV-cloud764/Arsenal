@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your shopping cart — Natural Herbal Clinic." />
+  <title>Cart — Natural Herbal Clinic</title>
+  <link rel="stylesheet" href="Assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HealthAndMedicalBusiness",
+    "name": "Natural Herbal Clinic",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Tabata Baracuda",
+      "addressLocality": "Dar es Salaam",
+      "addressCountry": "TZ"
+    },
+    "telephone": "+255620196710",
+    "email": "daviesfrances869@gmail.com"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="header-mount"></div>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  PAGE HERO                                           -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Cart page header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Cart</span>
+      </nav>
+      <p class="page-hero__eyebrow">Your Selection</p>
+      <h1 class="page-hero__title">Shopping Cart</h1>
+      <p class="page-hero__desc">Review your botanical remedies before checkout</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  CART MAIN                                           -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <main>
+    <div class="container">
+      <div class="cart-layout">
+
+        <!-- ── CART ITEMS ── -->
+        <div class="cart-main-col">
+
+          <!-- Empty state -->
+          <div class="cart-empty" id="cart-empty" role="status">
+            <div class="cart-empty__icon" aria-hidden="true">🛒</div>
+            <h2 class="cart-empty__title">Your cart is empty</h2>
+            <p class="cart-empty__text">Discover our premium botanical formulations and add them to your cart.</p>
+            <a href="shop.html" class="btn btn--primary">Browse Remedies</a>
+          </div>
+
+          <!-- Cart items list -->
+          <div id="cart-has-items">
+            <h2 class="cart-section-title">
+              Cart Items
+              <span id="cart-item-count-label" style="font-size:.875rem;font-weight:500;color:var(--clr-text-muted)">0 items</span>
+            </h2>
+
+            <div class="cart-items" id="cart-items-list" aria-label="Cart items">
+              <!-- Injected by JS -->
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--space-4);flex-wrap:wrap;gap:var(--space-2)">
+              <a href="shop.html" class="btn btn--outline btn--sm">
+                ← Continue Shopping
+              </a>
+              <button class="btn btn--ghost btn--sm" id="clear-cart-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                Clear Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- You Might Also Like -->
+          <section style="margin-top:var(--space-8)" aria-labelledby="upsell-heading">
+            <div class="section-header section-header--left" style="margin-bottom:var(--space-4)">
+              <p class="section-eyebrow">Frequently Bought Together</p>
+              <h3 class="section-title" id="upsell-heading" style="font-size:1.375rem">Complete Your Protocol</h3>
+            </div>
+            <div class="products__grid" id="cart-upsell" aria-label="Recommended products">
+              <!-- 3 randomly picked products injected by JS -->
+            </div>
+          </section>
+        </div>
+
+        <!-- ── CART SUMMARY ── -->
+        <aside aria-label="Order summary">
+          <div class="cart-summary">
+            <h2 class="cart-summary__title">Order Summary</h2>
+
+            <div class="summary-line">
+              <span class="summary-label">Subtotal</span>
+              <span class="summary-amount" id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-label">Shipping</span>
+              <span class="summary-amount" id="summary-shipping">Calculated at checkout</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-label">Discount</span>
+              <span class="summary-amount" id="summary-discount">—</span>
+            </div>
+            <div class="summary-line summary-line--total">
+              <span class="summary-label">Total</span>
+              <span class="summary-amount" id="summary-total">$0.00</span>
+            </div>
+
+            <!-- Promo Code -->
+            <form class="promo-form" id="promo-form" aria-label="Apply promo code">
+              <label for="promo-input" class="visually-hidden">Promo code</label>
+              <input type="text" id="promo-input" placeholder="Promo code" autocomplete="off" aria-label="Enter promo code" />
+              <button type="submit" aria-label="Apply promo code">Apply</button>
+            </form>
+
+            <div class="cart-summary__checkout">
+              <button class="btn btn--primary btn--full" id="checkout-btn" style="padding:18px;font-size:1rem;letter-spacing:.02em">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Proceed to Checkout
+              </button>
+            </div>
+
+            <p class="cart-summary__note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Secure checkout · SSL Encrypted
+            </p>
+
+            <!-- Payment Icons -->
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:var(--space-2);flex-wrap:wrap">
+              <span style="font-size:.75rem;color:var(--clr-text-muted);padding:4px 8px;border:1px solid var(--clr-border-light);border-radius:var(--radius-sm)">VISA</span>
+              <span style="font-size:.75rem;color:var(--clr-text-muted);padding:4px 8px;border:1px solid var(--clr-border-light);border-radius:var(--radius-sm)">Mastercard</span>
+              <span style="font-size:.75rem;color:var(--clr-text-muted);padding:4px 8px;border:1px solid var(--clr-border-light);border-radius:var(--radius-sm)">PayPal</span>
+              <span style="font-size:.75rem;color:var(--clr-text-muted);padding:4px 8px;border:1px solid var(--clr-border-light);border-radius:var(--radius-sm)">Apple Pay</span>
+            </div>
+
+            <!-- Free shipping progress -->
+            <div style="margin-top:var(--space-3);padding:var(--space-2);background:var(--clr-mint);border-radius:var(--radius-md)" id="shipping-progress-wrapper">
+              <p style="font-size:.8125rem;color:var(--clr-primary);font-weight:500;margin-bottom:6px" id="shipping-progress-text">
+                Add <strong id="amount-to-free">$49.00</strong> more for free shipping!
+              </p>
+              <div style="background:var(--clr-accent-soft);border-radius:99px;height:6px;overflow:hidden">
+                <div id="shipping-progress-bar" style="background:var(--clr-primary);height:100%;width:0%;border-radius:99px;transition:width .5s var(--transition)"></div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-mount"></div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="Assets/data/product.js"></script>
+  <script src="Assets/app.js"></script>
+</body>
+</html>

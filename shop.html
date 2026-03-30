@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop all premium herbal remedies — teas, capsules, oils, powders and wellness bundles from Natural Herbal Clinic." />
+  <title>Shop All Remedies — Natural Herbal Clinic</title>
+  <link rel="stylesheet" href="Assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HealthAndMedicalBusiness",
+    "name": "Natural Herbal Clinic",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Tabata Baracuda",
+      "addressLocality": "Dar es Salaam",
+      "addressCountry": "TZ"
+    },
+    "telephone": "+255620196710",
+    "email": "daviesfrances869@gmail.com"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="header-mount"></div>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  PAGE HERO                                           -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Shop page header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Shop</span>
+      </nav>
+      <p class="page-hero__eyebrow">Our Botanical Dispensary</p>
+      <h1 class="page-hero__title">All Remedies</h1>
+      <p class="page-hero__desc">Precision-formulated botanical medicine — 30 clinical formulations</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  SHOP LAYOUT                                         -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <main>
+    <div class="container">
+      <div class="shop-layout">
+
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+        <!-- ── SIDEBAR FILTERS ── -->
+        <aside class="sidebar" id="filter-sidebar" aria-label="Product filters">
+
+          <div class="sidebar__header">
+            <h2 class="sidebar__title">Filter</h2>
+            <button class="sidebar__clear" id="clear-filters" aria-label="Clear all active filters">Clear all</button>
+          </div>
+
+          <!-- Active filters (injected by JS) -->
+          <div class="active-filters" id="active-filters" aria-label="Active filters" role="list"></div>
+
+          <!-- Category -->
+          <div class="filter-group" id="filter-category">
+            <button class="filter-group__title" aria-expanded="true" aria-controls="filter-cat-options">
+              Category
+              <span class="filter-group__toggle" aria-hidden="true">▾</span>
+            </button>
+            <div class="filter-group__options" id="filter-cat-options">
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="Tea" id="cat-tea" />
+                <label for="cat-tea">Herbal Teas</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="Capsules" id="cat-capsules" />
+                <label for="cat-capsules">Capsules</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="Oil" id="cat-oil" />
+                <label for="cat-oil">Oils & Drops</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="Tonic" id="cat-tonic" />
+                <label for="cat-tonic">Tonics & Syrups</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="Powder" id="cat-powder" />
+                <label for="cat-powder">Powders</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="category" value="Bundles" id="cat-bundles" />
+                <label for="cat-bundles">Bundles</label>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-group" id="filter-price">
+            <button class="filter-group__title" aria-expanded="true" aria-controls="filter-price-options">
+              Price Range
+              <span class="filter-group__toggle" aria-hidden="true">▾</span>
+            </button>
+            <div class="filter-group__options" id="filter-price-options">
+              <div class="price-inputs">
+                <div class="price-input">
+                  <span>$</span>
+                  <input type="number" id="price-min" name="price-min" placeholder="Min" min="0" max="1000" value="" aria-label="Minimum price" />
+                </div>
+                <div class="price-input">
+                  <span>$</span>
+                  <input type="number" id="price-max" name="price-max" placeholder="Max" min="0" max="1000" value="" aria-label="Maximum price" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="filter-group" id="filter-form">
+            <button class="filter-group__title" aria-expanded="true" aria-controls="filter-form-options">
+              Product Form
+              <span class="filter-group__toggle" aria-hidden="true">▾</span>
+            </button>
+            <div class="filter-group__options" id="filter-form-options">
+              <label class="filter-option">
+                <input type="checkbox" name="form" value="Tea" id="form-tea" />
+                <label for="form-tea">Tea</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="form" value="Capsule" id="form-capsule" />
+                <label for="form-capsule">Capsule</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="form" value="Oil" id="form-oil" />
+                <label for="form-oil">Oil / Drops</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="form" value="Powder" id="form-powder" />
+                <label for="form-powder">Powder</label>
+              </label>
+            </div>
+          </div>
+
+          <!-- Condition -->
+          <div class="filter-group" id="filter-condition">
+            <button class="filter-group__title" aria-expanded="true" aria-controls="filter-cond-options">
+              Health Condition
+              <span class="filter-group__toggle" aria-hidden="true">▾</span>
+            </button>
+            <div class="filter-group__options" id="filter-cond-options">
+              <label class="filter-option">
+                <input type="checkbox" name="condition" value="Immunity" id="cond-immunity" />
+                <label for="cond-immunity">Immunity</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="condition" value="Stress" id="cond-stress" />
+                <label for="cond-stress">Stress Relief</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="condition" value="Digestion" id="cond-digestion" />
+                <label for="cond-digestion">Digestion</label>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="condition" value="Sleep" id="cond-sleep" />
+                <label for="cond-sleep">Sleep</label>
+              </label>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- ── MAIN PRODUCT AREA ── -->
+        <div class="shop-main">
+
+          <!-- Filter toggle (mobile) -->
+          <button class="filter-toggle-btn" id="filter-toggle-btn" aria-expanded="false" aria-controls="filter-sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            Filters
+          </button>
+
+          <!-- Shop Header Bar -->
+          <div class="shop-header">
+            <p class="shop-result-count" id="result-count" aria-live="polite">
+              Showing <strong id="result-num">30</strong> products
+            </p>
+            <div class="shop-sort">
+              <label for="sort-select">Sort by:</label>
+              <select id="sort-select" aria-label="Sort products by">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="bestseller">Bestsellers First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products__grid" id="shop-products" aria-label="All products">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- No Results -->
+          <div class="no-products" id="no-products" aria-live="polite">
+            <div class="no-products__icon" aria-hidden="true">🌿</div>
+            <h3 class="no-products__title">No remedies found</h3>
+            <p class="no-products__text">Try adjusting your filters or <button style="color:var(--clr-primary);font-weight:600;text-decoration:underline;background:none;border:none;cursor:pointer;" id="reset-filters-inline">reset all filters</button></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-mount"></div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="Assets/data/product.js"></script>
+  <script src="Assets/app.js"></script>
+</body>
+</html>
