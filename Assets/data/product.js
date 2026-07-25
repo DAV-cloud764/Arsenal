@@ -630,3 +630,7 @@
     usage: "Take 2 capsules once or twice daily, ideally between meals or at least 2 hours after medications/supplements (charcoal can adsorb other substances). Drink plenty of water throughout the day."
   }
 ];
+
+if (typeof window !== 'undefined') {
+  window.products = products;
+}

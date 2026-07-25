@@ -31,18 +31,26 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 const formatPrice = (n) => `TSh ${Number(n).toLocaleString()}`;
 
 const currentPage = () => {
-  // Extract just the filename (no query string, no directory) for exact matching
-  const raw      = window.location.pathname.replace(/\\/g, '/');
-  const filename = raw.split('/').pop().split('?')[0].toLowerCase();
-  if (!filename || filename === 'index.html') return 'index';
-  if (filename === 'shop.html')               return 'shop';
-  if (filename === 'product-detail.html')     return 'product';
-  if (filename === 'cart.html')               return 'cart';
-  // Fallback: treat bare "/" or empty as home
+  // Hosts can serve shop.html as /shop, so match both file and pretty URLs.
+  const raw = window.location.pathname.replace(/\\/g, '/');
+  const segment = raw.split('/').filter(Boolean).pop() || '';
+  const pageName = segment.toLowerCase().replace(/\.html?$/, '');
+
+  if (!pageName || pageName === 'index')      return 'index';
+  if (pageName === 'shop')                    return 'shop';
+  if (pageName === 'product-detail')          return 'product';
+  if (pageName === 'cart')                    return 'cart';
   return 'index';
 };
 
 const getParam = (name) => new URLSearchParams(window.location.search).get(name);
+
+const getProducts = () => {
+  if (typeof products !== 'undefined' && Array.isArray(products)) return products;
+  if (typeof window !== 'undefined' && Array.isArray(window.products)) return window.products;
+  console.error('Product data failed to load. Check that Assets/data/product.js exists with this exact casing on the deployed host.');
+  return [];
+};
 
 /* ─── COMPONENT LOADER ────────────────────────────────────── */
 
@@ -136,7 +144,7 @@ const CartManager = (() => {
   function getCart() { return read(); }
 
   function addItem(productId, quantity = 1) {
-    const product = products.find(p => p.id === productId);
+    const product = getProducts().find(p => p.id === productId);
     if (!product) return;
 
     const cart = read();
@@ -503,14 +511,14 @@ const HomePage = (() => {
   function renderFeatured() {
     const container = $('#featured-products');
     if (!container) return;
-    const featured = products.filter(p => p.badge === 'Bestseller').slice(0, 4);
+    const featured = getProducts().filter(p => p.badge === 'Bestseller').slice(0, 4);
     ProductRenderer.renderGrid(container, featured);
   }
 
   function renderNew() {
     const container = $('#new-products');
     if (!container) return;
-    const newItems = products.filter(p => p.badge === 'New').slice(0, 4);
+    const newItems = getProducts().filter(p => p.badge === 'New').slice(0, 4);
     if (newItems.length === 0) {
       container.closest('section')?.remove();
       return;
@@ -792,7 +800,7 @@ const ShopPage = (() => {
 
     if (!container) return;
 
-    let filtered = applyFilters(products);
+    let filtered = applyFilters(getProducts());
     let sorted   = applySort(filtered);
 
     updateActiveFilterTags();
@@ -821,7 +829,7 @@ const ProductDetailPage = (() => {
     const id = parseInt(getParam('id'));
     if (!id) { window.location.href = 'shop.html'; return; }
 
-    currentProduct = products.find(p => p.id === id);
+    currentProduct = getProducts().find(p => p.id === id);
     if (!currentProduct) { window.location.href = 'shop.html'; return; }
 
     populatePage();
@@ -959,7 +967,7 @@ const ProductDetailPage = (() => {
     const container = $('#related-products');
     if (!container || !currentProduct) return;
 
-    const related = products
+    const related = getProducts()
       .filter(p => p.id !== currentProduct.id &&
         (p.category === currentProduct.category || p.condition === currentProduct.condition))
       .slice(0, 4);
@@ -1158,7 +1166,7 @@ const CartPage = (() => {
     if (!container) return;
     const cart = CartManager.getCart();
     const cartIds = cart.map(i => i.id);
-    const pool  = products.filter(p => !cartIds.includes(p.id));
+    const pool  = getProducts().filter(p => !cartIds.includes(p.id));
     const picks = shuffleArray(pool).slice(0, 3);
     ProductRenderer.renderGrid(container, picks);
   }
