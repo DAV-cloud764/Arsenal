@@ -6,7 +6,7 @@
   <meta name="description" content="Detailed product information — premium herbal remedy from Natural Herbal Clinic." />
   <title>Product Detail — Natural Herbal Clinic</title>
   <link rel="stylesheet" href="Assets/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="icon" href="Assets/images/logo.webp" type="image/webp" />
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
@@ -38,9 +38,9 @@
       <!-- Breadcrumb -->
       <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:var(--space-4)">
         <a href="index.html">Home</a>
-        <span aria-hidden="true">›</span>
+        <svg class="icon breadcrumb__separator" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         <a href="shop.html">Shop</a>
-        <span aria-hidden="true">›</span>
+        <svg class="icon breadcrumb__separator" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         <span id="pd-breadcrumb" aria-current="page">Product</span>
       </nav>
 
@@ -70,7 +70,7 @@
 
           <!-- Rating -->
           <div class="product-info__rating" aria-label="Customer rating">
-            <div class="star-rating" aria-hidden="true">★★★★★</div>
+            <div class="star-rating" aria-hidden="true"><span class="rating-icons rating-icons--5"></span></div>
             <span class="product-info__rating-count" id="pd-rating-count">(0 reviews)</span>
           </div>
 
@@ -110,19 +110,27 @@
           <!-- Guarantees -->
           <div class="product-info__guarantees" aria-label="Product guarantees">
             <div class="guarantee-item">
-              <span class="guarantee-item__icon" aria-hidden="true">🌿</span>
+              <span class="guarantee-item__icon icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 5-9 15-9 0 10-4 15-9 15Z"/><path d="M4 20c4-6 8-9 15-16"/></svg>
+              </span>
               <p class="guarantee-item__text">100% Organic</p>
             </div>
             <div class="guarantee-item">
-              <span class="guarantee-item__icon" aria-hidden="true">🧪</span>
+              <span class="guarantee-item__icon icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M10 2v6.5L5 17a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8.5V2"/><path d="M8 2h8"/><path d="M7 16h10"/></svg>
+              </span>
               <p class="guarantee-item__text">Lab Verified</p>
             </div>
             <div class="guarantee-item">
-              <span class="guarantee-item__icon" aria-hidden="true">💚</span>
+              <span class="guarantee-item__icon icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
               <p class="guarantee-item__text">30-Day Guarantee</p>
             </div>
             <div class="guarantee-item">
-              <span class="guarantee-item__icon" aria-hidden="true">🚚</span>
+              <span class="guarantee-item__icon icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M14 18V6H3v12h2"/><path d="M15 18h2"/><path d="M19 18h2v-5l-3-4h-4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              </span>
               <p class="guarantee-item__text">Free Shipping $49+</p>
             </div>
           </div>
@@ -166,8 +174,9 @@
           <h3>Dosage &amp; Usage Instructions</h3>
           <div class="usage-steps" id="pd-usage"></div>
           <div style="margin-top:var(--space-3);padding:var(--space-3);background:var(--clr-mint);border-radius:var(--radius-lg)">
-            <p style="font-size:.875rem;color:var(--clr-charcoal-soft)">
-              <strong>⚠️ Disclaimer:</strong> These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Always consult your healthcare practitioner before starting any new supplement.
+            <p class="icon-line icon-line--warning" style="font-size:.875rem;color:var(--clr-charcoal-soft)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span><strong>Disclaimer:</strong> These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Always consult your healthcare practitioner before starting any new supplement.</span>
             </p>
           </div>
         </div>
@@ -180,15 +189,15 @@
           <div class="reviews-summary" aria-label="Review summary">
             <div class="reviews-score">
               <div class="reviews-score__number">4.8</div>
-              <div class="reviews-score__stars" aria-label="4.8 out of 5 stars">★★★★★</div>
+              <div class="reviews-score__stars" aria-label="4.8 out of 5 stars"><span class="rating-icons rating-icons--5" aria-hidden="true"></span></div>
               <div class="reviews-score__count">48 reviews</div>
             </div>
             <div class="review-bars" aria-label="Rating breakdown">
-              <div class="review-bar"><span class="review-bar__label">5 ★</span><div class="review-bar__track"><div class="review-bar__fill" style="width:82%"></div></div><span class="review-bar__count">40</span></div>
-              <div class="review-bar"><span class="review-bar__label">4 ★</span><div class="review-bar__track"><div class="review-bar__fill" style="width:12%"></div></div><span class="review-bar__count">6</span></div>
-              <div class="review-bar"><span class="review-bar__label">3 ★</span><div class="review-bar__track"><div class="review-bar__fill" style="width:4%"></div></div><span class="review-bar__count">2</span></div>
-              <div class="review-bar"><span class="review-bar__label">2 ★</span><div class="review-bar__track"><div class="review-bar__fill" style="width:0%"></div></div><span class="review-bar__count">0</span></div>
-              <div class="review-bar"><span class="review-bar__label">1 ★</span><div class="review-bar__track"><div class="review-bar__fill" style="width:0%"></div></div><span class="review-bar__count">0</span></div>
+              <div class="review-bar"><span class="review-bar__label">5 star</span><div class="review-bar__track"><div class="review-bar__fill" style="width:82%"></div></div><span class="review-bar__count">40</span></div>
+              <div class="review-bar"><span class="review-bar__label">4 star</span><div class="review-bar__track"><div class="review-bar__fill" style="width:12%"></div></div><span class="review-bar__count">6</span></div>
+              <div class="review-bar"><span class="review-bar__label">3 star</span><div class="review-bar__track"><div class="review-bar__fill" style="width:4%"></div></div><span class="review-bar__count">2</span></div>
+              <div class="review-bar"><span class="review-bar__label">2 star</span><div class="review-bar__track"><div class="review-bar__fill" style="width:0%"></div></div><span class="review-bar__count">0</span></div>
+              <div class="review-bar"><span class="review-bar__label">1 star</span><div class="review-bar__track"><div class="review-bar__fill" style="width:0%"></div></div><span class="review-bar__count">0</span></div>
             </div>
           </div>
 
@@ -199,7 +208,7 @@
                 <div class="review-card__avatar" aria-hidden="true">E</div>
                 <div>
                   <p class="review-card__name">Emily R.</p>
-                  <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+                  <div class="review-card__stars" aria-label="5 stars"><span class="rating-icons rating-icons--5" aria-hidden="true"></span></div>
                 </div>
                 <span class="review-card__date">January 2026</span>
               </div>
@@ -210,7 +219,7 @@
                 <div class="review-card__avatar" aria-hidden="true">M</div>
                 <div>
                   <p class="review-card__name">Marcus T.</p>
-                  <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+                  <div class="review-card__stars" aria-label="5 stars"><span class="rating-icons rating-icons--5" aria-hidden="true"></span></div>
                 </div>
                 <span class="review-card__date">December 2025</span>
               </div>
@@ -221,7 +230,7 @@
                 <div class="review-card__avatar" aria-hidden="true">L</div>
                 <div>
                   <p class="review-card__name">Layla S.</p>
-                  <div class="review-card__stars" aria-label="4 stars">★★★★☆</div>
+                  <div class="review-card__stars" aria-label="4 stars"><span class="rating-icons rating-icons--4" aria-hidden="true"></span></div>
                 </div>
                 <span class="review-card__date">November 2025</span>
               </div>

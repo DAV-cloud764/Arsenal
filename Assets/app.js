@@ -52,6 +52,25 @@ const getProducts = () => {
   return [];
 };
 
+const Icon = (() => {
+  const paths = {
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    cart: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>',
+    heartFilled: '<path class="icon--filled" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>',
+    truck: '<path d="M14 18V6H3v12h2"/><path d="M15 18h2"/><path d="M19 18h2v-5l-3-4h-4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  };
+
+  function svg(name, className = 'icon') {
+    return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.info}</svg>`;
+  }
+
+  return { svg };
+})();
+
 /* ─── COMPONENT LOADER ────────────────────────────────────── */
 
 const ComponentLoader = (() => {
@@ -102,7 +121,11 @@ const Toast = (() => {
     const container = getContainer();
     if (!container) return;
 
-    const icons = { success: '✦', error: '✕', info: 'ℹ' };
+    const icons = {
+      success: Icon.svg('check', 'icon toast__status-icon'),
+      error: Icon.svg('x', 'icon toast__status-icon'),
+      info: Icon.svg('info', 'icon toast__status-icon'),
+    };
 
     const toast = document.createElement('div');
     toast.className = `toast toast--${type}`;
@@ -239,8 +262,9 @@ const ProductRenderer = (() => {
         <button
           class="product-card__wishlist"
           aria-label="Save ${product.name} to wishlist"
+          aria-pressed="false"
           data-id="${product.id}"
-        >♡</button>
+        >${Icon.svg('heart', 'icon product-card__wishlist-icon')}</button>
       </a>
       <div class="product-card__body">
         <p class="product-card__category">${product.category}</p>
@@ -255,7 +279,7 @@ const ProductRenderer = (() => {
             data-id="${product.id}"
             aria-label="Add ${product.name} to cart"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            ${Icon.svg('plus', 'icon product-card__btn-icon')}
             Add to Cart
           </button>
         </div>
@@ -267,10 +291,10 @@ const ProductRenderer = (() => {
       e.preventDefault();
       CartManager.addItem(product.id);
       const btn = e.currentTarget;
-      btn.textContent = '✓ Added';
+      btn.innerHTML = `${Icon.svg('check', 'icon product-card__btn-icon')} Added`;
       btn.style.background = '#15803d';
       setTimeout(() => {
-        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add to Cart`;
+        btn.innerHTML = `${Icon.svg('plus', 'icon product-card__btn-icon')} Add to Cart`;
         btn.style.background = '';
       }, 1800);
     });
@@ -279,8 +303,9 @@ const ProductRenderer = (() => {
     card.querySelector('.product-card__wishlist').addEventListener('click', (e) => {
       e.preventDefault();
       const btn = e.currentTarget;
-      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
-      btn.style.color = btn.textContent === '♥' ? '#ef4444' : '';
+      const isActive = btn.classList.toggle('is-active');
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.innerHTML = Icon.svg(isActive ? 'heartFilled' : 'heart', 'icon product-card__wishlist-icon');
     });
 
     return card;
@@ -488,7 +513,7 @@ const HeaderController = (() => {
         e.preventDefault();
         const input = footerForm.querySelector('input[type="email"]');
         if (input.value) {
-          Toast.show('Thank you for subscribing! 🌿', 'success', 4000);
+          Toast.show('Thank you for subscribing!', 'success', 4000);
           input.value = '';
         }
       });
@@ -533,7 +558,7 @@ const HomePage = (() => {
       e.preventDefault();
       const input = form.querySelector('input');
       if (input.value) {
-        Toast.show('Thank you for subscribing! 🌿', 'success', 4000);
+        Toast.show('Thank you for subscribing!', 'success', 4000);
         input.value = '';
       }
     });
@@ -759,7 +784,7 @@ const ShopPage = (() => {
       const tag = document.createElement('div');
       tag.className = 'active-filter-tag';
       tag.setAttribute('role', 'listitem');
-      tag.innerHTML = `<span>${label}</span><button aria-label="Remove filter: ${label}">✕</button>`;
+      tag.innerHTML = `<span>${label}</span><button aria-label="Remove filter: ${label}">${Icon.svg('x', 'icon active-filter-tag__remove-icon')}</button>`;
       tag.querySelector('button').addEventListener('click', onRemove);
       container.appendChild(tag);
     };
@@ -954,10 +979,10 @@ const ProductDetailPage = (() => {
     addBtn.addEventListener('click', () => {
       const qty = parseInt($('#pd-qty')?.value || 1);
       CartManager.addItem(currentProduct.id, qty);
-      addBtn.innerHTML = '✓ Added to Cart';
+      addBtn.innerHTML = `${Icon.svg('check', 'icon')} Added to Cart`;
       addBtn.style.background = '#15803d';
       setTimeout(() => {
-        addBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart`;
+        addBtn.innerHTML = `${Icon.svg('cart', 'icon')} Add to Cart`;
         addBtn.style.background = '';
       }, 2000);
     });
@@ -1112,7 +1137,7 @@ const CartPage = (() => {
     }
     if (els.progText && els.amtFree) {
       if (subtotal >= FREE_SHIP_THRESHOLD) {
-        els.progText.innerHTML = '🎉 You qualify for <strong>free shipping!</strong>';
+        els.progText.innerHTML = `${Icon.svg('truck', 'icon shipping-progress__icon')} You qualify for <strong>free shipping!</strong>`;
       } else {
         els.amtFree.textContent = formatPrice(FREE_SHIP_THRESHOLD - subtotal);
       }
@@ -1147,7 +1172,7 @@ const CartPage = (() => {
         Toast.show('Your cart is empty', 'error');
         return;
       }
-      Toast.show('Redirecting to secure checkout… 🔒', 'success', 3000);
+      Toast.show('Redirecting to secure checkout...', 'success', 3000);
       // In production this would redirect to payment processor
     });
   }
